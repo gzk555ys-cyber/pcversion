@@ -104,6 +104,7 @@
         .mvp-theme-row .award-winner-chip{background:var(--mvp-surface);color:var(--mvp-fg);border:1px solid var(--mvp-accent)}
         .mvp-theme-row .award-theme-badge{height:106px;border-radius:12px;background:var(--mvp-surface);border:1px solid var(--mvp-accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--mvp-fg);text-align:center;padding:8px}
         .mvp-theme-row .award-theme-badge .award-theme-symbol{font-size:29px;color:var(--mvp-accent)}
+        .mvp-theme-row .award-theme-badge .award-theme-symbol.mvp-crown{font-size:40px}
         .mvp-theme-row .award-theme-badge strong{font-size:13px}
         .mvp-theme-row .award-theme-badge small{font-size:10px;color:var(--mvp-accent)}
         .mvp-theme-row .award-info .award-theme-tag{display:inline-flex;border:1px solid var(--mvp-accent);border-radius:999px;color:var(--mvp-fg);padding:3px 9px;font-size:10px;font-weight:800;margin-top:8px}
@@ -1770,7 +1771,7 @@
             document.getElementById('header-current-season-badge').innerText = `season ${curr}`;
             document.getElementById('admin-current-season-text').innerText = `season ${curr} 実行中`;
 
-            let seasonOptions = `<option value="all">全シーズン通算</option>`;
+            let seasonOptions = ``;
             for (let s = 1; s <= curr; s++) {
                 seasonOptions += `<option value="${s}">season ${s}</option>`;
             }
@@ -1779,7 +1780,7 @@
                 const el = document.getElementById(id);
                 if (!el) return;
                 const prevVal = el.value;
-                el.innerHTML = seasonOptions;
+                el.innerHTML = id === 'rank-season-select' ? seasonOptions : `<option value="all">全シーズン通算</option>` + seasonOptions;
 
                 if (seasonChanged || !prevVal) {
                     el.value = curr.toString();
@@ -4133,7 +4134,7 @@ Object.keys(statsMap).forEach(id => {
                     if (isMvp) {
                         const symbol = award.type === 'mvp' ? '♛' : '✦';
                         return `<article class="award-horizontal-row mvp-theme-row" style="${getMvpThemeStyle(selectedMonth)}">
-                            <div class="award-theme-badge"><span class="award-theme-symbol">${symbol}</span><strong>${escapeHtml(award.title)}</strong><small>${escapeHtml(copy.subtitle)} · ${escapeHtml(formatMvpMonthEnglish(selectedMonth))}</small></div>
+                            <div class="award-theme-badge"><span class="award-theme-symbol${award.type === 'mvp' ? ' mvp-crown' : ''}">${symbol}</span><strong>${escapeHtml(award.title)}</strong><small>${escapeHtml(copy.subtitle)} · ${escapeHtml(formatMvpMonthEnglish(selectedMonth))}</small></div>
                             <div class="award-info"><h4 class="award-info-title">${escapeHtml(award.title)}</h4><p class="award-info-description">${escapeHtml(copy.description)}</p>${detailHtml}</div>
                         </article>`;
                     }
